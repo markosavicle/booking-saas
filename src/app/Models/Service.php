@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
@@ -35,6 +36,19 @@ class Service extends Model
     public function appointments(): HasMany
     {
         return $this->hasMany(Appointment::class);
+    }
+
+    public function staffMembers(): BelongsToMany
+    {
+        return $this->belongsToMany(StaffMember::class);
+    }
+
+    /**
+     * Active staff members qualified to perform this service.
+     */
+    public function qualifiedStaff(): BelongsToMany
+    {
+        return $this->staffMembers()->active();
     }
 
     #[Scope]
